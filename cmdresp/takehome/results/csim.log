@@ -1,16 +1,16 @@
 
 ****** vitis-run v2026.1 (64-bit)
   **** SW Build 6497934 on 2026-06-16-10:22:25
-  **** Start of session at: Sun Dec 20 17:45:07 2026
+  **** Start of session at: Sun Dec 20 19:42:48 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
   **** HLS Build v2026.1 6493734
-Sourcing Tcl script '/home/yd2580/Downloads/444801416/run_csim.tcl'
+Sourcing Tcl script '/home/yd2580/Downloads/revision2_run/run_csim.tcl'
 INFO: [HLS 200-1510] Running: open_project -reset pa_controller_prj 
 WARNING: [HLS 200-2182] The 'pa_controller_prj' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
 Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
-INFO: [HLS 200-10] Creating and opening solution '/home/yd2580/Downloads/444801416/pa_controller_prj'.
+INFO: [HLS 200-10] Creating and opening solution '/home/yd2580/Downloads/revision2_run/pa_controller_prj'.
 INFO: [HLS 200-1510] Running: set_top pa_controller 
 INFO: [HLS 200-1510] Running: add_files pa_controller.cpp 
 INFO: [HLS 200-10] Adding design file 'pa_controller.cpp' to the project
@@ -19,7 +19,7 @@ INFO: [HLS 200-10] Adding design file 'pa_controller.hpp' to the project
 INFO: [HLS 200-1510] Running: add_files -tb testbench.cpp 
 INFO: [HLS 200-10] Adding test bench file 'testbench.cpp' to the project
 INFO: [HLS 200-1510] Running: open_solution -reset solution1 
-INFO: [HLS 200-10] Creating and opening solution '/home/yd2580/Downloads/444801416/pa_controller_prj/solution1'.
+INFO: [HLS 200-10] Creating and opening solution '/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1'.
 INFO: [HLS 200-10] Cleaning up the solution database.
 INFO: [HLS 200-1510] Running: set_part xc7z020clg400-1 
 INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
@@ -68,16 +68,35 @@ Protocol and error tests
 [PASS] maximum legal nsamp = 1024
 [PASS] nsamp > 1024 rejected
 [PASS] out-of-range nsamp fresh activation recovery
+[PASS] R2 rounding below half
+[PASS] R2 rounding tie away from zero
+[PASS] R2 rounding above half
+[PASS] R2 all headers TLAST=0
+[PASS] R2 all headers TLAST=1
+[PASS] R2 CONFIG count 1025
+[PASS] R2 CONFIG count 1025 fresh activation recovery
+[PASS] R2 CONFIG priority: step first
+[PASS] R2 CONFIG priority: step first fresh activation recovery
+[PASS] R2 CONFIG priority: range before clip/count
+[PASS] R2 CONFIG priority: range before clip/count fresh activation recovery
+[PASS] R2 CONFIG priority: clip before count
+[PASS] R2 CONFIG priority: clip before count fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before zero
+[PASS] R2 PROCESS priority: unconfigured before zero fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before range
+[PASS] R2 PROCESS priority: unconfigured before range fresh activation recovery
+[PASS] R2 fatal PROCESS preserves completed response only
+[PASS] R2 fatal PROCESS preserves completed response only fresh activation recovery
 
 ========================================
-Checks run: 28
+Checks run: 47
 Checks failed: 0
 
 ALL C++ TESTS PASS
 INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1027
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:06; Allocated memory: 1.000 MB.
-INFO: [HLS 200-112] Total CPU user time: 7.23 seconds. Total CPU system time: 1.52 seconds. Total elapsed time: 9.51 seconds; peak allocated memory: 287.297 MB.
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:05; Allocated memory: 1.000 MB.
+INFO: [HLS 200-112] Total CPU user time: 7.71 seconds. Total CPU system time: 1.52 seconds. Total elapsed time: 9.45 seconds; peak allocated memory: 287.340 MB.
 INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 11s
 INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.

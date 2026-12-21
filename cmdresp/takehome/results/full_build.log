@@ -1,16 +1,16 @@
 
 ****** vitis-run v2026.1 (64-bit)
   **** SW Build 6497934 on 2026-06-16-10:22:25
-  **** Start of session at: Sun Dec 20 17:45:49 2026
+  **** Start of session at: Sun Dec 20 19:43:02 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
   **** HLS Build v2026.1 6493734
-Sourcing Tcl script '/home/yd2580/Downloads/444801416/run_full.tcl'
+Sourcing Tcl script '/home/yd2580/Downloads/revision2_run/run_full.tcl'
 INFO: [HLS 200-1510] Running: open_project -reset pa_controller_prj 
 WARNING: [HLS 200-2182] The 'pa_controller_prj' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
 Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
-INFO: [HLS 200-10] Opening and resetting solution '/home/yd2580/Downloads/444801416/pa_controller_prj'.
+INFO: [HLS 200-10] Opening and resetting solution '/home/yd2580/Downloads/revision2_run/pa_controller_prj'.
 INFO: [HLS 200-1510] Running: set_top pa_controller 
 INFO: [HLS 200-1510] Running: add_files pa_controller.cpp 
 INFO: [HLS 200-10] Adding design file 'pa_controller.cpp' to the project
@@ -19,7 +19,7 @@ INFO: [HLS 200-10] Adding design file 'pa_controller.hpp' to the project
 INFO: [HLS 200-1510] Running: add_files -tb testbench.cpp 
 INFO: [HLS 200-10] Adding test bench file 'testbench.cpp' to the project
 INFO: [HLS 200-1510] Running: open_solution -reset solution1 
-INFO: [HLS 200-10] Creating and opening solution '/home/yd2580/Downloads/444801416/pa_controller_prj/solution1'.
+INFO: [HLS 200-10] Creating and opening solution '/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1'.
 INFO: [HLS 200-10] Cleaning up the solution database.
 INFO: [HLS 200-1510] Running: set_part xc7z020clg400-1 
 INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
@@ -68,9 +68,28 @@ Protocol and error tests
 [PASS] maximum legal nsamp = 1024
 [PASS] nsamp > 1024 rejected
 [PASS] out-of-range nsamp fresh activation recovery
+[PASS] R2 rounding below half
+[PASS] R2 rounding tie away from zero
+[PASS] R2 rounding above half
+[PASS] R2 all headers TLAST=0
+[PASS] R2 all headers TLAST=1
+[PASS] R2 CONFIG count 1025
+[PASS] R2 CONFIG count 1025 fresh activation recovery
+[PASS] R2 CONFIG priority: step first
+[PASS] R2 CONFIG priority: step first fresh activation recovery
+[PASS] R2 CONFIG priority: range before clip/count
+[PASS] R2 CONFIG priority: range before clip/count fresh activation recovery
+[PASS] R2 CONFIG priority: clip before count
+[PASS] R2 CONFIG priority: clip before count fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before zero
+[PASS] R2 PROCESS priority: unconfigured before zero fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before range
+[PASS] R2 PROCESS priority: unconfigured before range fresh activation recovery
+[PASS] R2 fatal PROCESS preserves completed response only
+[PASS] R2 fatal PROCESS preserves completed response only fresh activation recovery
 
 ========================================
-Checks run: 28
+Checks run: 47
 Checks failed: 0
 
 ALL C++ TESTS PASS
@@ -79,38 +98,38 @@ INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
 INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:05; Allocated memory: 1.000 MB.
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.1 seconds. CPU system time: 0.18 seconds. Elapsed time: 1.49 seconds; current allocated memory: 288.836 MB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.13 seconds. CPU system time: 0.16 seconds. Elapsed time: 1.35 seconds; current allocated memory: 287.367 MB.
 INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
 INFO: [HLS 200-10] Analyzing design file 'pa_controller.cpp' ... 
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 7.15 seconds. CPU system time: 1.11 seconds. Elapsed time: 9.24 seconds; current allocated memory: 291.344 MB.
-INFO: [HLS 200-1995] There were 5,980 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 7.93 seconds. CPU system time: 1.36 seconds. Elapsed time: 9.78 seconds; current allocated memory: 289.828 MB.
+INFO: [HLS 200-1995] There were 5,980 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
 INFO: [HLS 214-131] Inlining function 'set_error(ap_uint<1>&, ap_uint<8>&, ap_uint<16>&, ap_uint<8>, ap_uint<16>)' into 'pa_controller(hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, ap_uint<1>&, ap_uint<8>&, ap_uint<16>&)' (pa_controller.cpp:655:9)
 INFO: [HLS 214-131] Inlining function 'abs_q14(ap_int<16>)' into 'pa_controller(hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, ap_uint<1>&, ap_uint<8>&, ap_uint<16>&)' (pa_controller.cpp:512:21)
-INFO: [HLS 200-1995] There were 477 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 325 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 477 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 325 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
 INFO: [HLS 214-178] Inlining function 'write_process_response(hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, ap_uint<16>, ap_uint<33>, ap_uint<11>, ap_uint<1>, ap_int<16>)' into 'pa_controller(hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, hls::stream<hls::axis<ap_uint<128>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, ap_uint<1>&, ap_uint<8>&, ap_uint<16>&)' (pa_controller.cpp:109:0)
-INFO: [HLS 200-1995] There were 325 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 275 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 261 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 333 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 330 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 304 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 264 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 264 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 252 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 221 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3.62 seconds. CPU system time: 0.85 seconds. Elapsed time: 9.1 seconds; current allocated memory: 301.199 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 301.199 MB.
+INFO: [HLS 200-1995] There were 325 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 275 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 261 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 333 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 330 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 304 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 264 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 264 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 252 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 221 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3.73 seconds. CPU system time: 0.96 seconds. Elapsed time: 9.09 seconds; current allocated memory: 299.680 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 299.680 MB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 302.086 MB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 300.625 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 302.789 MB.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 301.328 MB.
 INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (pa_controller.cpp:375:25) in function 'pa_controller'... converting 5 basic blocks.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 325.625 MB.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 327.449 MB.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.07 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.1 seconds; current allocated memory: 324.164 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 325.973 MB.
 INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'pa_controller' ...
@@ -122,32 +141,32 @@ INFO: [HLS 200-486] Changing DSP latency (root=sample_error) to 3 in order to ut
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_382_2'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'VITIS_LOOP_382_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.13 seconds; current allocated memory: 327.449 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.12 seconds; current allocated memory: 325.973 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 327.449 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.05 seconds; current allocated memory: 325.973 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pa_controller' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 327.852 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 326.371 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 327.852 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 326.371 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pa_controller_Pipeline_VITIS_LOOP_382_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Generating core module 'mac_muladd_17s_17s_33s_33_4_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mul_17s_17s_33_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pa_controller_Pipeline_VITIS_LOOP_382_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 327.852 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 326.371 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pa_controller' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -168,15 +187,15 @@ INFO: [RTGEN 206-100] Bundling port 'halted', 'error', 'offending_tx_id' and 're
 INFO: [RTGEN 206-100] Generating core module 'udiv_43ns_16ns_43_47_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'urem_43ns_16ns_10_47_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pa_controller'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.17 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.28 seconds; current allocated memory: 329.898 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.51 seconds. CPU system time: 0.12 seconds. Elapsed time: 0.8 seconds; current allocated memory: 337.738 MB.
-INFO: [HLS 200-2225] Wrote inferred directives to file /home/yd2580/Downloads/444801416/pa_controller_prj/solution1/syn/inferred_directives.ini
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.89 seconds. CPU system time: 0.13 seconds. Elapsed time: 1.11 seconds; current allocated memory: 340.383 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.2 seconds; current allocated memory: 328.422 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.51 seconds. CPU system time: 0.07 seconds. Elapsed time: 0.74 seconds; current allocated memory: 336.246 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.9 seconds. CPU system time: 0.1 seconds. Elapsed time: 1.1 seconds; current allocated memory: 338.879 MB.
 INFO: [VHDL 208-304] Generating VHDL RTL for pa_controller.
 INFO: [VLOG 209-307] Generating Verilog RTL for pa_controller.
 INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
 INFO: [HLS 200-789] **** Estimated Fmax: 146.28 MHz
-INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:22; Allocated memory: 51.547 MB.
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:22; Allocated memory: 51.512 MB.
 INFO: [HLS 200-1510] Running: cosim_design -rtl verilog 
 INFO: [COSIM 212-47] Using XSIM for RTL simulation.
 INFO: [COSIM 212-14] Instrumenting C test bench ...
@@ -224,9 +243,28 @@ Protocol and error tests
 [PASS] maximum legal nsamp = 1024
 [PASS] nsamp > 1024 rejected
 [PASS] out-of-range nsamp fresh activation recovery
+[PASS] R2 rounding below half
+[PASS] R2 rounding tie away from zero
+[PASS] R2 rounding above half
+[PASS] R2 all headers TLAST=0
+[PASS] R2 all headers TLAST=1
+[PASS] R2 CONFIG count 1025
+[PASS] R2 CONFIG count 1025 fresh activation recovery
+[PASS] R2 CONFIG priority: step first
+[PASS] R2 CONFIG priority: step first fresh activation recovery
+[PASS] R2 CONFIG priority: range before clip/count
+[PASS] R2 CONFIG priority: range before clip/count fresh activation recovery
+[PASS] R2 CONFIG priority: clip before count
+[PASS] R2 CONFIG priority: clip before count fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before zero
+[PASS] R2 PROCESS priority: unconfigured before zero fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before range
+[PASS] R2 PROCESS priority: unconfigured before range fresh activation recovery
+[PASS] R2 fatal PROCESS preserves completed response only
+[PASS] R2 fatal PROCESS preserves completed response only fresh activation recovery
 
 ========================================
-Checks run: 28
+Checks run: 47
 Checks failed: 0
 
 ALL C++ TESTS PASS
@@ -244,43 +282,43 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 Running: /eda/xilinx/2026.1/Vivado/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_pa_controller_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj pa_controller.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_22 -L floating_point_v7_0_27 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./svtb -i ./file_agent -i ./pa_controller_subsystem -s pa_controller 
 Multi-threading is on. Using 126 slave threads.
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/glbl.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module glbl
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_urem_43ns_16ns_10_47_seq_1.v" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_pa_controller_Pipeline_VITIS_LOOP_382_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pa_controller_pa_controller_Pipeline_VITIS_LOOP_382_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pa_controller_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_urem_43ns_16ns_10_47_seq_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module pa_controller_urem_43ns_16ns_10_47_seq_1_divseq
 INFO: [VRFC 10-311] analyzing module pa_controller_urem_43ns_16ns_10_47_seq_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_pa_controller_Pipeline_VITIS_LOOP_382_2.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module pa_controller_pa_controller_Pipeline_VITIS_LOOP_382_2
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller.autotb.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module apatb_pa_controller_top
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_udiv_43ns_16ns_43_47_seq_1.v" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pa_controller
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_udiv_43ns_16ns_43_47_seq_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module pa_controller_udiv_43ns_16ns_43_47_seq_1_divseq
 INFO: [VRFC 10-311] analyzing module pa_controller_udiv_43ns_16ns_43_47_seq_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_control_s_axi.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module pa_controller_control_s_axi
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module pa_controller
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_mac_muladd_17s_17s_33s_33_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_mul_17s_17s_33_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pa_controller_mul_17s_17s_33_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_pa_controller_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module pa_controller_regslice_both
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_mac_muladd_17s_17s_33s_33_4_1.v" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module pa_controller_mac_muladd_17s_17s_33s_33_4_1_DSP48_0
 INFO: [VRFC 10-311] analyzing module pa_controller_mac_muladd_17s_17s_33s_33_4_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_mul_17s_17s_33_1_1.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module pa_controller_mul_17s_17s_33_1_1
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_regslice_both.v" into library xil_defaultlib
-INFO: [VRFC 10-311] analyzing module pa_controller_regslice_both
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module dataflow_monitor
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/svr/svr_pkg.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/svr/svr_if.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/axivip/axi_pkg.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/axivip/axi_if.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/pa_controller_subsystem/pa_controller_subsystem_pkg.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
-INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/444801416/pa_controller_prj/solution1/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/svr/svr_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/svr/svr_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/axivip/axi_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/axivip/axi_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/pa_controller_subsystem/pa_controller_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/yd2580/Downloads/revision2_run/pa_controller_prj/solution1/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
 INFO: [VRFC 10-311] analyzing module sv_module_top
 Starting static elaboration
 Pass Through NonSizing Optimizer
@@ -327,7 +365,7 @@ Built simulation snapshot pa_controller
   **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Sun Dec 20 17:47:05 2026
+  **** Start of session at: Sun Dec 20 19:44:20 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -632,41 +670,60 @@ UVM_INFO /eda/xilinx/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.
 //
 // RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
 ////////////////////////////////////////////////////////////////////////////////////
-// RTL Simulation : 0 / 29 [n/a] @ "125000"
-// RTL Simulation : 1 / 29 [n/a] @ "855000"
-// RTL Simulation : 2 / 29 [n/a] @ "1675000"
-// RTL Simulation : 3 / 29 [n/a] @ "2495000"
-// RTL Simulation : 4 / 29 [n/a] @ "3305000"
-// RTL Simulation : 5 / 29 [n/a] @ "5865000"
-// RTL Simulation : 6 / 29 [n/a] @ "7835000"
-// RTL Simulation : 7 / 29 [n/a] @ "9235000"
-// RTL Simulation : 8 / 29 [n/a] @ "10025000"
-// RTL Simulation : 9 / 29 [n/a] @ "10825000"
-// RTL Simulation : 10 / 29 [n/a] @ "12795000"
-// RTL Simulation : 11 / 29 [n/a] @ "12975000"
-// RTL Simulation : 12 / 29 [n/a] @ "13765000"
-// RTL Simulation : 13 / 29 [n/a] @ "13965000"
-// RTL Simulation : 14 / 29 [n/a] @ "14755000"
-// RTL Simulation : 15 / 29 [n/a] @ "15045000"
-// RTL Simulation : 16 / 29 [n/a] @ "15835000"
-// RTL Simulation : 17 / 29 [n/a] @ "16125000"
-// RTL Simulation : 18 / 29 [n/a] @ "16915000"
-// RTL Simulation : 19 / 29 [n/a] @ "17095000"
-// RTL Simulation : 20 / 29 [n/a] @ "17885000"
-// RTL Simulation : 21 / 29 [n/a] @ "18065000"
-// RTL Simulation : 22 / 29 [n/a] @ "18855000"
-// RTL Simulation : 23 / 29 [n/a] @ "19035000"
-// RTL Simulation : 24 / 29 [n/a] @ "19825000"
-// RTL Simulation : 25 / 29 [n/a] @ "20025000"
-// RTL Simulation : 26 / 29 [n/a] @ "20815000"
-// RTL Simulation : 27 / 29 [n/a] @ "31835000"
-// RTL Simulation : 28 / 29 [n/a] @ "32035000"
-// RTL Simulation : 29 / 29 [n/a] @ "32825000"
+// RTL Simulation : 0 / 48 [n/a] @ "125000"
+// RTL Simulation : 1 / 48 [n/a] @ "855000"
+// RTL Simulation : 2 / 48 [n/a] @ "1675000"
+// RTL Simulation : 3 / 48 [n/a] @ "2495000"
+// RTL Simulation : 4 / 48 [n/a] @ "3305000"
+// RTL Simulation : 5 / 48 [n/a] @ "5865000"
+// RTL Simulation : 6 / 48 [n/a] @ "7835000"
+// RTL Simulation : 7 / 48 [n/a] @ "9235000"
+// RTL Simulation : 8 / 48 [n/a] @ "10025000"
+// RTL Simulation : 9 / 48 [n/a] @ "10825000"
+// RTL Simulation : 10 / 48 [n/a] @ "12795000"
+// RTL Simulation : 11 / 48 [n/a] @ "12975000"
+// RTL Simulation : 12 / 48 [n/a] @ "13765000"
+// RTL Simulation : 13 / 48 [n/a] @ "13965000"
+// RTL Simulation : 14 / 48 [n/a] @ "14755000"
+// RTL Simulation : 15 / 48 [n/a] @ "15045000"
+// RTL Simulation : 16 / 48 [n/a] @ "15835000"
+// RTL Simulation : 17 / 48 [n/a] @ "16125000"
+// RTL Simulation : 18 / 48 [n/a] @ "16915000"
+// RTL Simulation : 19 / 48 [n/a] @ "17095000"
+// RTL Simulation : 20 / 48 [n/a] @ "17885000"
+// RTL Simulation : 21 / 48 [n/a] @ "18065000"
+// RTL Simulation : 22 / 48 [n/a] @ "18855000"
+// RTL Simulation : 23 / 48 [n/a] @ "19035000"
+// RTL Simulation : 24 / 48 [n/a] @ "19825000"
+// RTL Simulation : 25 / 48 [n/a] @ "20025000"
+// RTL Simulation : 26 / 48 [n/a] @ "20815000"
+// RTL Simulation : 27 / 48 [n/a] @ "31835000"
+// RTL Simulation : 28 / 48 [n/a] @ "32035000"
+// RTL Simulation : 29 / 48 [n/a] @ "32825000"
+// RTL Simulation : 30 / 48 [n/a] @ "33635000"
+// RTL Simulation : 31 / 48 [n/a] @ "34435000"
+// RTL Simulation : 32 / 48 [n/a] @ "35245000"
+// RTL Simulation : 33 / 48 [n/a] @ "36035000"
+// RTL Simulation : 34 / 48 [n/a] @ "36825000"
+// RTL Simulation : 35 / 48 [n/a] @ "37005000"
+// RTL Simulation : 36 / 48 [n/a] @ "37795000"
+// RTL Simulation : 37 / 48 [n/a] @ "37975000"
+// RTL Simulation : 38 / 48 [n/a] @ "38765000"
+// RTL Simulation : 39 / 48 [n/a] @ "38945000"
+// RTL Simulation : 40 / 48 [n/a] @ "39735000"
+// RTL Simulation : 41 / 48 [n/a] @ "39915000"
+// RTL Simulation : 42 / 48 [n/a] @ "40705000"
+// RTL Simulation : 43 / 48 [n/a] @ "40885000"
+// RTL Simulation : 44 / 48 [n/a] @ "41675000"
+// RTL Simulation : 45 / 48 [n/a] @ "41855000"
+// RTL Simulation : 46 / 48 [n/a] @ "42645000"
+// RTL Simulation : 47 / 48 [n/a] @ "43495000"
+// RTL Simulation : 48 / 48 [n/a] @ "44285000"
 ////////////////////////////////////////////////////////////////////////////////////
-$finish called at time : 32995 ns : File "/eda/xilinx/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+$finish called at time : 44455 ns : File "/eda/xilinx/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
 ## quit
-INFO: xsimkernel Simulation Memory Usage: 207268 KB (Peak: 251796 KB), Simulation CPU Usage: 2320 ms
-INFO: [Common 17-206] Exiting xsim at Sun Dec 20 17:47:11 2026...
+INFO: xsimkernel Simulation Memory Usage: 207264 KB (Peak: 251792 KB), Simulation CPU Usage: 2390 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 19:44:26 2026...
 INFO: [COSIM 212-316] Starting C post checking ...
 
 Adaptive QAM PA Power-Backoff Controller
@@ -704,15 +761,34 @@ Protocol and error tests
 [PASS] maximum legal nsamp = 1024
 [PASS] nsamp > 1024 rejected
 [PASS] out-of-range nsamp fresh activation recovery
+[PASS] R2 rounding below half
+[PASS] R2 rounding tie away from zero
+[PASS] R2 rounding above half
+[PASS] R2 all headers TLAST=0
+[PASS] R2 all headers TLAST=1
+[PASS] R2 CONFIG count 1025
+[PASS] R2 CONFIG count 1025 fresh activation recovery
+[PASS] R2 CONFIG priority: step first
+[PASS] R2 CONFIG priority: step first fresh activation recovery
+[PASS] R2 CONFIG priority: range before clip/count
+[PASS] R2 CONFIG priority: range before clip/count fresh activation recovery
+[PASS] R2 CONFIG priority: clip before count
+[PASS] R2 CONFIG priority: clip before count fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before zero
+[PASS] R2 PROCESS priority: unconfigured before zero fresh activation recovery
+[PASS] R2 PROCESS priority: unconfigured before range
+[PASS] R2 PROCESS priority: unconfigured before range fresh activation recovery
+[PASS] R2 fatal PROCESS preserves completed response only
+[PASS] R2 fatal PROCESS preserves completed response only fresh activation recovery
 
 ========================================
-Checks run: 28
+Checks run: 47
 Checks failed: 0
 
 ALL C++ TESTS PASS
 INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 1027
 INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
-INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:00:50; Allocated memory: 12.391 MB.
-INFO: [HLS 200-112] Total CPU user time: 185.73 seconds. Total CPU system time: 11.43 seconds. Total elapsed time: 81.39 seconds; peak allocated memory: 352.773 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 23s
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:00:51; Allocated memory: 12.398 MB.
+INFO: [HLS 200-112] Total CPU user time: 180.19 seconds. Total CPU system time: 12.38 seconds. Total elapsed time: 83.02 seconds; peak allocated memory: 351.277 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 25s
 INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.

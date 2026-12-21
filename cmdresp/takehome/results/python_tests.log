@@ -20,3 +20,25 @@ Fresh activation after fatal errors              PASS
 Maximum supported observation window             PASS
 
 All 20 golden-model tests PASS.
+R2 1/3 rounds to 0 PASS
+R2 1/2 rounds to 1 PASS
+R2 2/3 rounds to 1 PASS
+R2 headers TLAST=0 PASS
+R2 headers TLAST=1 PASS
+R2 CONFIG count 1025 PASS
+R2 CONFIG count 1025 fresh recovery PASS
+R2 CONFIG priority step PASS
+R2 CONFIG priority step fresh recovery PASS
+R2 CONFIG priority range PASS
+R2 CONFIG priority range fresh recovery PASS
+R2 CONFIG priority clip PASS
+R2 CONFIG priority clip fresh recovery PASS
+R2 PROCESS priority zero PASS
+R2 PROCESS priority zero fresh recovery PASS
+R2 PROCESS priority oversized PASS
+R2 PROCESS priority oversized fresh recovery PASS
+R2 fatal PROCESS preserves completed response only PASS
+R2 fatal PROCESS preserves completed response only fresh recovery PASS
+Oversized PROCESS after CONFIG PASS
+Oversized PROCESS after CONFIG fresh recovery PASS
+All additional revision-2 Python checks PASS.

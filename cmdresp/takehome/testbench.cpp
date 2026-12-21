@@ -1719,6 +1719,109 @@ static void test_window_limit()
 // Main
 // ============================================================
 
+// Additional revision-2 tests.  The kernel and baseline cases are unchanged.
+static void expect_valid_response(const ActivationResult& r,
+                                  unsigned tx, unsigned long long mean,
+                                  const std::string& label)
+{
+    check(!r.halted && r.error == ERR_NONE && r.offending_tx_id == 0
+          && r.responses.size() == 1
+          && r.responses[0].type == RESP_PROCESS
+          && r.responses[0].tx_id == tx
+          && r.responses[0].mean_error == mean
+          && r.responses[0].clip_count == 0
+          && !r.responses[0].failed && r.responses[0].power_code == 250,
+          label);
+}
+
+static void expect_fatal(const std::vector<axis_word_t>& input,
+                         unsigned code, unsigned tx, const std::string& label)
+{
+    const ActivationResult r = run_activation(input);
+    check(r.halted && r.error == code && r.offending_tx_id == tx
+          && r.responses.empty(), label);
+    check_fresh_recovery(label);
+}
+
+static void test_revision2()
+{
+    // Rounding: error_sum 1/3 -> 0; 1/2 -> 1; 2/3 -> 1.
+    {
+        std::vector<axis_word_t> v;
+        v.push_back(make_config(250,180,5,100,24576,0));
+        v.push_back(make_process(201,3));
+        v.push_back(make_sample_raw(0,0,1,0,false));
+        v.push_back(make_sample_raw(0,0,0,0,false));
+        v.push_back(make_sample_raw(0,0,0,0,true));
+        v.push_back(make_end());
+        expect_valid_response(run_activation(v),201,0,"R2 rounding below half");
+    }
+    {
+        std::vector<axis_word_t> v;
+        v.push_back(make_config(250,180,5,100,24576,0));
+        v.push_back(make_process(202,2));
+        v.push_back(make_sample_raw(0,0,1,0,false));
+        v.push_back(make_sample_raw(0,0,0,0,true));
+        v.push_back(make_end());
+        expect_valid_response(run_activation(v),202,1,"R2 rounding tie away from zero");
+    }
+    {
+        std::vector<axis_word_t> v;
+        v.push_back(make_config(250,180,5,100,24576,0));
+        v.push_back(make_process(203,3));
+        v.push_back(make_sample_raw(0,0,-1,0,false));
+        v.push_back(make_sample_raw(0,0,0,1,false));
+        v.push_back(make_sample_raw(0,0,0,0,true));
+        v.push_back(make_end());
+        expect_valid_response(run_activation(v),203,1,"R2 rounding above half");
+    }
+
+    // Same data, same response, both header TLAST values; maximum legal CONFIG count.
+    for (int last = 0; last <= 1; ++last) {
+        axis_word_t c = make_config(250,180,5,100,24576,1024);
+        axis_word_t p = make_process(204,1);
+        axis_word_t e = make_end();
+        c.last = last; p.last = last; e.last = last;
+        std::vector<axis_word_t> v;
+        v.push_back(c); v.push_back(p);
+        v.push_back(make_sample_raw(0,0,0,0,true)); v.push_back(e);
+        expect_valid_response(run_activation(v),204,0,
+            last ? "R2 all headers TLAST=1" : "R2 all headers TLAST=0");
+    }
+
+    expect_fatal({make_config(250,180,5,100,24576,1025)},
+                 ERR_NSAMP_OUT_OF_RANGE,0,"R2 CONFIG count 1025");
+    expect_fatal({make_config(180,250,0,100,0,1025)},
+                 ERR_INVALID_CONFIG_POWER_STEP,0,"R2 CONFIG priority: step first");
+    expect_fatal({make_config(180,250,5,100,0,1025)},
+                 ERR_INVALID_CONFIG_POWER_RANGE,0,"R2 CONFIG priority: range before clip/count");
+    expect_fatal({make_config(250,180,5,100,0,1025)},
+                 ERR_INVALID_CONFIG_CLIP_THRESHOLD,0,"R2 CONFIG priority: clip before count");
+    expect_fatal({make_process(205,0)},
+                 ERR_PROCESS_BEFORE_CONFIG,205,"R2 PROCESS priority: unconfigured before zero");
+    expect_fatal({make_process(206,1025)},
+                 ERR_PROCESS_BEFORE_CONFIG,206,"R2 PROCESS priority: unconfigured before range");
+
+    // A previous response must survive; the failed PROCESS must emit none.
+    {
+        std::vector<axis_word_t> v;
+        v.push_back(make_config(250,180,5,100,24576,0));
+        v.push_back(make_process(207,1));
+        v.push_back(make_sample_raw(0,0,0,0,true));
+        v.push_back(make_process(208,2));
+        v.push_back(make_sample_raw(0,0,0,0,true)); // fatal early TLAST
+        const ActivationResult r = run_activation(v);
+        check(r.halted && r.error == ERR_EARLY_TLAST
+              && r.offending_tx_id == 208 && r.responses.size() == 1
+              && r.responses[0].type == RESP_PROCESS
+              && r.responses[0].tx_id == 207 && r.responses[0].mean_error == 0
+              && r.responses[0].clip_count == 0 && !r.responses[0].failed
+              && r.responses[0].power_code == 250,
+              "R2 fatal PROCESS preserves completed response only");
+        check_fresh_recovery("R2 fatal PROCESS preserves completed response only");
+    }
+}
+
 int main()
 {
     std::cout
@@ -1765,6 +1868,7 @@ int main()
     test_unknown_command();
 
     test_window_limit();
+    test_revision2();
 
 
     std::cout
