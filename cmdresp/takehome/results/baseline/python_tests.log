@@ -1,0 +1,22 @@
+A perfect constellation                          PASS
+B acceptable error, hand checked                 PASS
+C excessive error, hand checked                  PASS
+D clipping counted once per complex sample       PASS
+E repeated PA backoff then pass                  PASS
+F minimum-power saturation                       PASS
+G reconfiguration resets state                   PASS
+H equality boundaries are acceptable             PASS
+I negative TX-power code                         PASS
+Mean-error rounding ties away from zero          PASS
+PROCESS before CONFIG                            PASS
+Zero-length PROCESS                              PASS
+Early TLAST                                      PASS
+Missing TLAST                                    PASS
+Invalid CONFIG: zero power step                  PASS
+Invalid CONFIG: minimum above initial            PASS
+Invalid CONFIG: clipping threshold               PASS
+Unknown command                                  PASS
+Fresh activation after fatal errors              PASS
+Maximum supported observation window             PASS
+
+All 20 golden-model tests PASS.
