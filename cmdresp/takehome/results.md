@@ -1,7 +1,7 @@
 # Adaptive QAM PA Power-Backoff Controller — Verification Results
 
 **Unit 5 command-response mini-project (take-home)**  
-**Verification date:** December 20, 2026  
+**Verification date:** December 20, 2026 (revision 2, completed)  
 **Top-level kernel:** `pa_controller`  
 **Toolchain:** AMD Vitis HLS 2026.1, Vivado xsim  
 **Target:** xc7z020clg400-1 (Zynq-7020), 10 ns clock (100 MHz)
@@ -131,16 +131,16 @@ A sample is clipped if either absolute measured component is at least the clippi
 
 | Criterion | Target | Observed result | Status | Evidence |
 |---|---|---|---|---|
-| Python functional verification | All tests pass | 20/20 | PASS | results/python_tests.log |
-| C simulation | No failed checks | 28/28, 0 failed | PASS | results/csim.log |
-| RTL co-simulation | No failed checks | 28/28, 0 failed; Verilog Pass | PASS | results/full_build.log; results/pa_controller_cosim.rpt |
+| Python functional verification | All tests pass | 39/39 (20 original + 19 additional) | PASS | results/python_tests.log |
+| C simulation | No failed checks | 47/47, 0 failed | PASS | results/csim.log |
+| RTL co-simulation | No failed checks | 47/47, 0 failed; Verilog Pass | PASS | results/full_build.log; results/pa_controller_cosim.rpt |
 | FPGA part | xc7z020clg400-1 | xc7z020-clg400-1 | PASS | results/pa_controller_Pipeline_VITIS_LOOP_382_2_csynth.rpt |
 | Clock target | 10 ns (100 MHz) | Estimated 6.836 ns; estimated Fmax 146.28 MHz | PASS (HLS estimate) | results/pa_controller_csynth.rpt; results/full_build.log |
-| Sample-loop initiation interval | II=1 directive (also proposed in the later condensed prompt) | Achieved II=1, iteration latency 4 cycles | PASS | results/pa_controller_Pipeline_VITIS_LOOP_382_2_csynth.rpt |
+| Sample-loop initiation interval | II=1 in revision 2 | Achieved II=1, iteration latency 4 cycles | PASS | results/pa_controller_Pipeline_VITIS_LOOP_382_2_csynth.rpt |
 | 128-bit stream | 128 bits in and out | Both TDATA ports 128 bits | PASS | results/pa_controller_csynth.rpt |
 | Maximum window | 1024 samples | Maximum legal window test passed | PASS | results/full_build.log |
 | FPGA resource capacity | Fit target device | 2155 LUT, 1856 FF, 2 DSP, 0 BRAM18 | PASS (HLS estimate) | results/pa_controller_csynth.rpt |
-| End-to-end throughput | Measure co-simulation interval | Average 114 cycles/activation; 0.877 M activations/s at 100 MHz | Recorded; no numeric end-to-end target specified | results/pa_controller_cosim.rpt |
+| End-to-end throughput | Measure co-simulation interval | Average 92 cycles/activation; 1.087 M activations/s at 100 MHz | Recorded; no numeric end-to-end target specified | results/pa_controller_cosim.rpt |
 
 ### Co-simulation timing (10 ns simulation clock)
 
@@ -148,12 +148,12 @@ The top-level kernel handles variable-length command sequences; its static HLS l
 
 | Metric | Min (cycles) | Average (cycles) | Max (cycles) |
 |---|---:|---:|---:|
-| Top-level activation latency | 4 | 99 | 1088 |
-| Top-level activation interval | 18 | 114 | 1102 |
+| Top-level activation latency | 4 | 78 | 1088 |
+| Top-level activation interval | 18 | 92 | 1102 |
 
-At 100 MHz, latency is 0.04 µs minimum, 0.99 µs average and 10.88 µs maximum. The interval is 0.18 µs minimum, 1.14 µs average and 11.02 µs maximum. The report gives total execution time of 3265 cycles (32.65 µs), and the simulation progress log shows 29 activations. There are 28 named C++ checks; the number of activations need not equal the number of checks.
+At 100 MHz, latency is 0.04 µs minimum, 0.78 µs average and 10.88 µs maximum. The interval is 0.18 µs minimum, 0.92 µs average and 11.02 µs maximum. The report gives total execution time of 4411 cycles (44.11 µs), and results/transaction_comparison.log records 48 activations. There are 47 named C++ checks; the number of activations need not equal the number of checks.
 
-The reciprocal of the measured average activation interval is 100 MHz / 114 = approximately 877,193 activations/s for this mixed test suite. This is **not** complex-sample throughput: activations may contain different numbers of PROCESS windows, and the suite includes error exits. The sample loop's achieved II=1 supports a theoretical steady-state rate of 100 million complex sample comparisons/s at the target clock with no stream stalls. End-to-end samples/s for a fixed workload was not separately measured. Co-simulation results are simulation-cycle measurements, not laboratory RF measurement.
+The reciprocal of the measured average activation interval is 100 MHz / 92 = approximately 1,086,957 activations/s for this mixed test suite. This is **not** complex-sample throughput: activations may contain different numbers of PROCESS windows, and the suite includes error exits. The sample loop's achieved II=1 supports a theoretical steady-state rate of 100 million complex sample comparisons/s at the target clock with no stream stalls. End-to-end samples/s for a fixed workload was not separately measured. Co-simulation results are simulation-cycle measurements, not laboratory RF measurement.
 
 ### HLS resource estimates
 
@@ -168,7 +168,7 @@ The pipelined sample-processing submodule accounts for 408 LUTs, 310 FFs and bot
 
 ## Verification
 
-The baseline Python test_model.py was independently executed successfully (20 named tests). The VM logs show successful C simulation and Verilog RTL co-simulation using testbench.cpp, with 28 checks and zero failures in each. The table distinguishes test coverage from the accelerator's own quality-decision PASS/FAIL.
+The revision-2 VM run executed test_model.py (20 named tests) and test_revision2.py (19 additional checks), all passing. The VM logs show successful C simulation and Verilog RTL co-simulation using the expanded testbench.cpp, with 47 checks and zero failures in each. Evidence: results/python_tests.log, results/csim.log and results/full_build.log. The table distinguishes test coverage from the accelerator's own quality-decision PASS/FAIL.
 
 | Case | Expected behavior | Python | C sim | RTL co-sim |
 |---|---|---|---|---|
@@ -181,7 +181,9 @@ The baseline Python test_model.py was independently executed successfully (20 na
 | G | CONFIG replacement resets state and power | PASS | PASS | PASS |
 | H | Equality at configured limits is acceptable | PASS | PASS | PASS |
 | I | Signed negative power-code handling | PASS | PASS | PASS |
-| Rounding | Mean-error ties away from zero | PASS | Not separately reported | Not separately reported |
+| Rounding below half | 1/3 raw units rounds to 0 | PASS | PASS | PASS |
+| Rounding tie | 1/2 raw units rounds to 1 | PASS | PASS | PASS |
+| Rounding above half | 2/3 raw units rounds to 1 | PASS | PASS | PASS |
 | Window limit | Maximum legal observation window, 1024 samples | PASS | PASS | PASS |
 
 ### Independent hand-computed reference — Case B
@@ -203,16 +205,25 @@ Independent arithmetic and test inputs: test_model.py, function test_b_small_acc
 | Invalid CONFIG: clipping threshold | PASS | PASS | PASS |
 | Unknown command | PASS | PASS | PASS |
 | Fresh activation after tested fatal errors | PASS | PASS | PASS |
-| nsamp > 1024 rejected, fresh recovery | Not separately reported | PASS | PASS |
-| CONFIG max_clip_count > 1024 | Not separately reported | Not separately reported | Not separately reported |
+| nsamp > 1024 rejected, fresh recovery | PASS | PASS | PASS |
+| CONFIG max_clip_count = 1025 | PASS | PASS | PASS |
+| CONFIG max_clip_count = 1024; CONFIG/PROCESS/END header TLAST=0 | PASS | PASS | PASS |
+| CONFIG max_clip_count = 1024; CONFIG/PROCESS/END header TLAST=1 | PASS | PASS | PASS |
+| CONFIG combined errors: zero step precedes range, clip, count | PASS | PASS | PASS |
+| CONFIG combined errors: invalid range precedes clip and count | PASS | PASS | PASS |
+| CONFIG combined errors: invalid clip precedes count | PASS | PASS | PASS |
+| PROCESS before CONFIG with zero length: missing configuration wins | PASS | PASS | PASS |
+| PROCESS before CONFIG with oversized length: missing configuration wins | PASS | PASS | PASS |
+| Fatal PROCESS after successful PROCESS preserves earlier response only | PASS | PASS | PASS |
+| Fresh streams after each additional fatal error | PASS | PASS | PASS |
 
-Evidence: results/python_tests.log; results/csim.log; results/full_build.log. C/RTL co-simulation explicitly finished PASS in the log and in results/pa_controller_cosim.rpt.
+Evidence: test_model.py; test_revision2.py; testbench.cpp (test_revision2 and check_fresh_recovery); results/python_tests.log; results/csim.log; results/full_build.log. C/RTL co-simulation explicitly finished PASS in the log and in results/pa_controller_cosim.rpt.
 
 ### Direct Python / C / RTL transaction comparison
 
-A new offline replay script, compare_transactions.py, decodes the actual C-side HLS co-simulation input words and TLAST flags and feeds the existing independent Python model. It packs each predicted response into the implemented 128-bit format and compares the complete word, output TLAST and three status outputs against both captured C and RTL outputs. It additionally checks that C and RTL TKEEP/TSTRB agree and are all ones on each response.
+The offline replay script, compare_transactions.py, decodes the actual C-side HLS co-simulation input words and TLAST flags and feeds the existing independent Python model. It packs each predicted response into the implemented 128-bit format and compares the complete word, output TLAST and three status outputs against both captured C and RTL outputs. It additionally checks that C and RTL TKEEP/TSTRB agree and are all ones on each response.
 
-**Result: 29/29 captured activations and all 28 response words matched bit-for-bit; zero mismatched activations.** Evidence: results/transaction_comparison.log, results/transactions/*.dat and compare_transactions.py. These are recorded co-simulation vectors extracted from the existing verified Vitis project, not fabricated results and not a newly executed RTL simulation.
+**Result: 48/48 captured activations and all 41 response words matched bit-for-bit; zero mismatched activations.** Evidence: results/transaction_comparison.log, results/transactions/*.dat and compare_transactions.py. These are the new revision-2 RTL co-simulation vectors recorded on the VM, with independently replayed Python expectations.
 
 | Error scenario | Activation | Error code | Offending ID | Matching fresh recovery activation |
 |---|---:|---:|---:|---:|
@@ -225,20 +236,26 @@ A new offline replay script, compare_transactions.py, decodes the actual C-side 
 | Invalid clipping threshold | 22 | 8 | 0 | 23 PASS |
 | Unknown command | 24 | 5 | 74 | 25 PASS |
 | Oversized window | 27 | 9 | 101 | 28 PASS |
+| CONFIG count 1025 | 34 | 9 | 0 | 35 PASS |
+| CONFIG priority: zero step first | 36 | 6 | 0 | 37 PASS |
+| CONFIG priority: range first | 38 | 7 | 0 | 39 PASS |
+| CONFIG priority: clipping threshold first | 40 | 8 | 0 | 41 PASS |
+| PROCESS no CONFIG and zero length | 42 | 1 | 205 | 43 PASS |
+| PROCESS no CONFIG and oversized length | 44 | 1 | 206 | 45 PASS |
+| Fatal PROCESS preserves earlier response | 46 | 3 | 208 | 47 PASS |
 
-Source for every row: results/transaction_comparison.log. Activations 0–9 and 26 also passed exact comparison. The log records all activation indices individually. This is exact agreement over the captured suite, not a proof for all possible inputs.
+Source for every row: results/transaction_comparison.log. Activations 0–9 and 26 also passed exact comparison. Revision-2 cases 29–31 test below-half, tie and above-half rounding and return raw means 0, 1 and 1. Cases 32–33 test the two header TLAST values with the same complete output word. Activation 46 returns exactly one response for completed transaction 207, none for failed transaction 208, and status error 3 for ID 208. These outcomes are independently asserted in test_revision2.py and testbench.cpp and recorded in results/transactions/ and results/transaction_comparison.log. The log records all activation indices individually. This is exact agreement over the captured suite, not a proof for all possible inputs.
 
 
 ## Assumptions
 
-The original specification delegated packing, command codes, internal widths, the maximum window, and error values. The implemented choices are documented under Interface and Design. The additional max_clip_count limit is 1024; CONFIG uses transaction ID zero for errors. PROCESS emits a single response only after a complete window, so no partial output burst exists on a fatal input error. The chosen validation order is step, range, clipping threshold, count for CONFIG; configuration, zero length, range and sample framing in arrival order for PROCESS. Header TLAST and reserved input bits are not validated by the kernel. The 128-bit sample word uses 64 bits for the four raw I/Q components. AXI-Lite is only control and status. Revision 2 of prompt.md explicitly settles header TLAST, validation priority and fatal PROCESS behavior; it is a proposed revision prepared after the December 20 hardware runs, not the prompt used for them; the original is preserved as prompt_original.md. The explicit II=1 sample-loop target was added to the condensed draft after the run; existing synthesis demonstrates this value but no new run under revision 2 is claimed.
+The original specification delegated packing, command codes, internal widths, the maximum window, and error values. The implemented choices are documented under Interface and Design. The additional max_clip_count limit is 1024; CONFIG uses transaction ID zero for errors. PROCESS emits a single response only after a complete window, so no partial output burst exists on a fatal input error. The chosen validation order is step, range, clipping threshold, count for CONFIG; configuration, zero length, range and sample framing in arrival order for PROCESS. Header TLAST and reserved input bits are not validated by the kernel. The 128-bit sample word uses 64 bits for the four raw I/Q components. AXI-Lite is only control and status. Revision 2 of prompt.md explicitly settles header TLAST, validation priority and fatal PROCESS behavior. Its new test cases were executed in the revision-2 VM run, with every named check and raw transaction comparison passing. The original specification is preserved as prompt_original.md. The II=1 target was revalidated by synthesis. No consequential output or error-behavior decision remains unresolved for the implemented kernel.
 
 ## Open Items
 
 - The original prompt (prompt_original.md) requests separate Waveflow schema/host-module deliverables; the submitted source is a portable handwritten Vitis implementation and a Python golden model. Separate generated Waveflow modules are not present.
-- Dedicated tests for CONFIG max_clip_count >1024, header TLAST, malformed combined errors, and rounding ties in hardware were not separately identified in the supplied test logs. The captured suite passed exact comparison, but that does not establish coverage of every untested condition.
 - End-to-end complex-sample throughput for a fixed window workload and post-route timing were not separately measured; the measured mixed-suite activation interval and theoretical sample-loop rate are reported separately.
-- A fresh hardware/agent run using revision 2 has not yet been executed; review and accept the proposed revision before the new run. No historical revision or commit is invented.
+- All scenarios required by the revised functional specification have now been exercised. Separate Waveflow generation remains the deliverable gap noted above; the verified Vitis implementation is not represented as a generated Waveflow module.
 
 
 ## Run History
@@ -246,35 +263,27 @@ The original specification delegated packing, command codes, internal widths, th
 | Run | Prompt | Work executed | Result and evidence |
 |---|---|---|---|
 | Original implementation (initial submission, Nov. 4) | Original, preserved in prompt_original.md | Source and testbench created; no complete original hardware verification evidence in that submission | Not claimed as a verified run |
-| Dec. 20 VM verification | Original specification | Existing unmodified source: Python tests, C simulation, synthesis, Verilog RTL co-simulation | 20/20 Python tests; 28/28 C and RTL checks; reports in results/ |
-| Dec. 20 report recovery | Original specification | Replay captured C/RTL transaction files using compare_transactions.py; no new hardware run | 29 activations, 28 responses, zero mismatches; results/transaction_comparison.log |
+| Dec. 20 VM verification | Original specification | Existing unmodified source: Python tests, C simulation, synthesis, Verilog RTL co-simulation | 20/20 Python tests; 28/28 C and RTL checks; results/baseline/python_tests.log, results/baseline/csim.log, results/baseline/full_build.log and results/baseline/pa_controller_cosim.rpt |
+| Dec. 20 report recovery | Original specification | Replay captured C/RTL transaction files using compare_transactions.py; no new hardware run | 29 activations, 28 responses, zero mismatches; results/baseline/transaction_comparison.log |
+| Dec. 20 revision-2 VM verification | Revision 2 | Expanded C++ and Python test suites exercised previously missing header TLAST, combined-error priorities, rounding and CONFIG-count cases; ran C simulation, synthesis, RTL co-simulation and raw transaction replay via run_revision2.sh | 39/39 Python checks, 47/47 C and RTL checks, 48/48 captured activations and all 41 response words matched; results/python_tests.log, results/csim.log, results/full_build.log, results/pa_controller_cosim.rpt, results/transaction_comparison.log |
 
-No source-code repair was needed for these results. Revision 2 was drafted afterward to make the actual protocol choices explicit and specify the missing tests. No run under revision 2 has been claimed.
+No kernel or golden-model arithmetic change was needed: revision 2 added verification cases. The latest HLS estimate is still 6.836 ns with II=1. The mixed-suite average activation interval is now 92 cycles rather than the baseline's 114 cycles; this reflects the changed test mix, not an increase in hardware performance. Historical timing is in results/baseline/pa_controller_cosim.rpt; current timing is in results/pa_controller_cosim.rpt.
 
 ### Reproduction
-From the project directory (with the course Python environment active):
+
+From a clean copy of the take-home directory on the course Linux VM (preserve or rename existing results before the new run):
 
 ```bash
+source /home/yd2580/hwdesign/.venv/bin/activate
 module load /home/shared/modules/xilinx
 export WAVEFLOW_VITIS_PATH=/eda/xilinx
-mkdir -p results
-set -o pipefail
-python test_model.py | tee results/python_tests.log
-/eda/xilinx/2026.1/Vitis/bin/vitis-run --mode hls --tcl run_csim.tcl 2>&1 | tee results/csim.log
-/eda/xilinx/2026.1/Vitis/bin/vitis-run --mode hls --tcl run_full.tcl 2>&1 | tee results/full_build.log
-cp pa_controller_prj/solution1/syn/report/pa_controller_csynth.rpt results/
-cp pa_controller_prj/solution1/sim/report/pa_controller_cosim.rpt results/
-cp pa_controller_prj/solution1/sim/report/verilog/lat.rpt results/
-cp pa_controller_prj/solution1/syn/report/pa_controller_Pipeline_VITIS_LOOP_382_2_csynth.rpt results/
+bash run_revision2.sh
 ```
 
-The TCL flows set the top function, FPGA part and 10 ns clock, then run C simulation or C simulation followed by HLS synthesis and Verilog RTL co-simulation. Preserve the cited evidence and original source files alongside this document; the generated Vitis project directory itself is not necessary for submission.
-
-Replay the captured transactions independently with:
+The script runs both Python suites, C simulation, synthesis, RTL co-simulation, copies the timing and synthesis reports and raw C/RTL transaction records, and replays the captured data through the independent golden model. The TCL flows set the top function, FPGA part and 10 ns clock. Generated Vitis project directories are not submitted. To repeat the raw transaction comparison without rerunning the hardware flow:
 
 ```bash
 python compare_transactions.py
 ```
 
-The raw files in results/transactions/ were copied from the Vitis project under solution1/sim/tv/cdatafile and rtldatafile. Keep them with the comparison log; they are the direct evidence for cross-language agreement.
-
+The raw files in results/transactions/ are copied from the Vitis project's solution1/sim/tv/cdatafile and rtldatafile directories. Keep them with the comparison log; they are the direct evidence for cross-language agreement.

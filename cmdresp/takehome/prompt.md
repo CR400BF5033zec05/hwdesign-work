@@ -47,6 +47,6 @@ Save concise reproducible Tcl scripts and the evidence cited by the report. Gene
 | Version | Change | Why |
 |---|---|---|
 | 1 | Original PA controller specification (preserved in prompt_original.md) | Initial design and verification requirements |
-| 2 (proposed) | Specify ignored header TLAST, ordered error priority and no response for fatal PROCESS; expand targeted tests | Dec. 20 verification and source review identified implicit protocol decisions and missing individual hardware coverage for rounding and CONFIG count limit |
+| 2 | Specify ignored header TLAST, ordered error priority and no response for fatal PROCESS; expand targeted tests | Dec. 20 verification and source review identified implicit protocol decisions and missing individual hardware coverage for rounding and CONFIG count limit |
 
-Revision 2 was drafted after the December 20 baseline verification. Review and accept the proposed revision before running the expanded verification. The baseline results were obtained with version 1, not revision 2.
+Revision 2 was drafted after the December 20 baseline verification and exercised by the subsequent December 20 revision-2 VM run. The requirements are unchanged from the draft used for that run; this history note records its completion. See the Run History in results.md.
