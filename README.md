@@ -1,2 +1,0 @@
-# hwdesign-work
-nyuCourseDocs
